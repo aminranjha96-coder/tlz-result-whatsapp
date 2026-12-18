@@ -1,68 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TLZ Result WhatsApp</title>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TLZ Result 【entity-WhatsApp¦canonical_name=WhatsApp】</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-body{font-family:Arial;background:#f1f5f9;padding:15px}
-input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-#card{background:white;padding:20px;border-radius:12px;border:3px solid #1e3a8a;text-align:center;margin-top:15px}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-td,th{border:1px solid #ccc;padding:8px}
-</style>
-</head>
-<body>
-
+body{font-family:Arial;background:#eef2f7;padding:12px;margin:0}
+.box{max-width:760px;margin:auto}
+input,select{width:100%;padding:11px;margin:4px 0;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{width:100%;padding:15px;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+#card{background:#fff;width:720px;max-width:100%;margin:16px auto;border:4px solid #162a5e;border-radius:14px;overflow:hidden;box-sizing:border-box}
+.head{background:#162a5e;color:#fff;text-align:center;padding:16px}
+.head h1{margin:0;font-size:30px;letter-spacing:1px}
+.head p{margin:4px;color:#facc15;font-weight:bold}
+.term{background:#b91c1c;color:#fff;text-align:center;padding:8px;font-weight:bold;font-size:18px}
+.info{display:grid;grid-template-columns:1fr 1fr;padding:14px 18px;gap:6px;font-size:15px;background:#fffbeb}
+table{width:94%;margin:10px auto;border-collapse:collapse}
+th{background:#162a5e;color:#fff;padding:10px}
+td{border:1px solid #cbd5e1;padding:9px;text-align:center}
+td:first-child{text-align:left;font-weight:bold}
+.total{background:#fef3c7;font-weight:bold;font-size:17px}
+.foot{display:flex;justify-content:space-between;padding:18px;font-size:13px}
+</style></head><body><div class="box">
 <h2>Result Card - WhatsApp</h2>
-<input id="name" placeholder="Student Name">
-<input id="cls" placeholder="Class e.g. 5th Rose">
-<input id="roll" placeholder="Roll No">
-<input id="mobile" placeholder="Parent Mobile e.g. 03436070808">
-<input id="eng" type="number" placeholder="English Marks /100">
-<input id="urdu" type="number" placeholder="Urdu Marks /100">
-<input id="math" type="number" placeholder="Math Marks /100">
-
-<button onclick="makeCard()" style="background:#1e3a8a;color:white">1. Result Card Banayen</button>
+<div class="row">
+<input id="sName" placeholder="Student Name">
+<input id="fName" placeholder="Father Name">
+<input id="sClass" placeholder="Class e.g. 5th Rose">
+<input id="sRoll" placeholder="Roll No">
+<input id="sMobile" placeholder="Parent Mobile 0343...">
+<select id="sTerm"><option>First Term Result</option><option>Final Term Result</option><option>Monthly Test Result</option></select>
+</div>
+<div class="row">
+<input id="mEng" type="number" placeholder="English /100">
+<input id="mUrdu" type="number" placeholder="Urdu /100">
+<input id="mMath" type="number" placeholder="Math /100">
+<input id="mSci" type="number" placeholder="Science /100">
+<input id="mIsl" type="number" placeholder="Islamiat /100">
+<input id="mComp" type="number" placeholder="Computer /100">
+</div>
+<button onclick="makeCard()" style="background:#162a5e;color:#fff">1. Result Card Banayen</button>
 
 <div id="card">
-  <h2 style="color:#1e3a8a;margin:0">THE LEARNING ZONE</h2>
-  <p style="margin:5px">FAITH - DISCIPLINE - UNITY</p>
-  <h3>RESULT CARD</h3>
-  <p><b>Name:</b> <span id="cName">-</span> | <b>Class:</b> <span id="cCls">-</span> | <b>Roll:</b> <span id="cRoll">-</span></p>
-  <table>
-    <tr><th>Subject</th><th>Marks</th></tr>
-    <tr><td>English</td><td id="cEng">-</td></tr>
-    <tr><td>Urdu</td><td id="cUrdu">-</td></tr>
-    <tr><td>Math</td><td id="cMath">-</td></tr>
-    <tr><td><b>Total</b></td><td><b id="cTotal">-</b></td></tr>
-  </table>
+<div class="head"><h1>THE LEARNING ZONE</h1><p>FAITH &nbsp;•&nbsp; DISCIPLINE &nbsp;•&nbsp; UNITY</p><small>SOARING TO ACHIEVE EXCELLENCE TOGETHER</small></div>
+<div class="term" id="cTerm">First Term Result</div>
+<div class="info">
+<div><b>Student:</b> <span id="cName">-</span></div><div><b>Father:</b> <span id="cFather">-</span></div>
+<div><b>Class:</b> <span id="cClass">-</span></div><div><b>Roll No:</b> <span id="cRoll">-</span></div>
+</div>
+<table><tr><th>Subject</th><th>Total</th><th>Obtained</th><th>Grade</th></tr>
+<tbody id="tbody"></tbody>
+<tr class="total"><td>TOTAL</td><td>600</td><td id="cTotal">-</td><td id="cGrade">-</td></tr>
+</table>
+<div style="text-align:center;padding:6px"><b>Percentage: <span id="cPer">-</span>%</b> &nbsp; | &nbsp; <b>Remarks: <span id="cRem">-</span></b></div>
+<div class="foot"><span>Class Teacher Sign: _______</span><span>Principal Sign: _______</span></div>
 </div>
 
-<button onclick="sendWhatsApp()" style="background:#25D366;color:white">2. WhatsApp Par Photo Bhejen</button>
-
+<button onclick="sendWhatsApp()" style="background:#25D366;color:#fff">2. WhatsApp Par Photo Bhejen</button>
+</div>
 <script>
+const $=id=>document.getElementById(id);
+function grade(m){return m>=90?'A+':m>=80?'A':m>=70?'B':m>=60?'C':m>=50?'D':'F'}
 function makeCard(){
-  cName.innerText=name.value; cCls.innerText=cls.value; cRoll.innerText=roll.value;
-  cEng.innerText=eng.value; cUrdu.innerText=urdu.value; cMath.innerText=math.value;
-  cTotal.innerText=(+eng.value||0)+(+urdu.value||0)+(+math.value||0)+' / 300';
+ $('cName').innerText=$('sName').value||'-';$('cFather').innerText=$('fName').value||'-';
+ $('cClass').innerText=$('sClass').value||'-';$('cRoll').innerText=$('sRoll').value||'-';
+ $('cTerm').innerText=$('sTerm').value;
+ let subs=[['English','mEng'],['Urdu','mUrdu'],['Mathematics','mMath'],['Science','mSci'],['Islamiat','mIsl'],['Computer','mComp']];
+ let total=0,html='';
+ subs.forEach(s=>{let m=+$ (s[1]).value||0;total+=m;html+=`<tr><td>${s[0]}</td><td>100</td><td>${m}</td><td>${grade(m)}</td></tr>`});
+ $('tbody').innerHTML=html;$('cTotal').innerText=total;
+ let per=(total/600*100).toFixed(1);$('cPer').innerText=per;
+ $('cGrade').innerText=grade(per);
+ $('cRem').innerText=per>=80?'Excellent':per>=60?'Very Good':per>=50?'Good':'Need Improvement';
 }
 async function sendWhatsApp(){
-  makeCard();
-  const canvas=await html2canvas(document.getElementById('card'),{scale:2});
-  canvas.toBlob(async blob=>{
-    const file=new File([blob],'Result-'+name.value+'.jpg',{type:'image/jpeg'});
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],text:'Assalam-o-Alaikum, '+name.value+' ka Result Card - The Learning Zone'});
-    }else{
-      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Result.jpg';a.click();
-      let num=mobile.value.replace(/^0/,'92');
-      window.open('https://wa.me/'+num+'?text='+encodeURIComponent('Assalam-o-Alaikum, '+name.value+' ka Result Card bhej raha hoon.'),'_blank');
-    }
-  },'image/jpeg',0.95);
+ makeCard();
+ const canvas=await html2canvas($('card'),{scale:2,backgroundColor:'#ffffff'});
+ canvas.toBlob(async blob=>{
+  const file=new File([blob],'Result-'+$('sName').value+'.jpg',{type:'image/jpeg'});
+  const msg='Assalam-o-Alaikum, '+$('sName').value+' ka '+$('sTerm').value+' Card - The Learning Zone';
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Result.jpg';a.click();
+  let num=$('sMobile').value.replace(/\D/g,'').replace(/^0/,'92');
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank')}
+ },'image/jpeg',0.95);
 }
-</script>
-</body>
-</html>
+makeCard();
+</script></body></html>
