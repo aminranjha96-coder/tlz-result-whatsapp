@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLZ Result WhatsApp</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:15px}
+input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+#card{background:white;padding:20px;border-radius:12px;border:3px solid #1e3a8a;text-align:center;margin-top:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{border:1px solid #ccc;padding:8px}
+</style>
+</head>
+<body>
+
+<h2>Result Card - WhatsApp</h2>
+<input id="name" placeholder="Student Name">
+<input id="cls" placeholder="Class e.g. 5th Rose">
+<input id="roll" placeholder="Roll No">
+<input id="mobile" placeholder="Parent Mobile e.g. 03436070808">
+<input id="eng" type="number" placeholder="English Marks /100">
+<input id="urdu" type="number" placeholder="Urdu Marks /100">
+<input id="math" type="number" placeholder="Math Marks /100">
+
+<button onclick="makeCard()" style="background:#1e3a8a;color:white">1. Result Card Banayen</button>
+
+<div id="card">
+  <h2 style="color:#1e3a8a;margin:0">THE LEARNING ZONE</h2>
+  <p style="margin:5px">FAITH - DISCIPLINE - UNITY</p>
+  <h3>RESULT CARD</h3>
+  <p><b>Name:</b> <span id="cName">-</span> | <b>Class:</b> <span id="cCls">-</span> | <b>Roll:</b> <span id="cRoll">-</span></p>
+  <table>
+    <tr><th>Subject</th><th>Marks</th></tr>
+    <tr><td>English</td><td id="cEng">-</td></tr>
+    <tr><td>Urdu</td><td id="cUrdu">-</td></tr>
+    <tr><td>Math</td><td id="cMath">-</td></tr>
+    <tr><td><b>Total</b></td><td><b id="cTotal">-</b></td></tr>
+  </table>
+</div>
+
+<button onclick="sendWhatsApp()" style="background:#25D366;color:white">2. WhatsApp Par Photo Bhejen</button>
+
+<script>
+function makeCard(){
+  cName.innerText=name.value; cCls.innerText=cls.value; cRoll.innerText=roll.value;
+  cEng.innerText=eng.value; cUrdu.innerText=urdu.value; cMath.innerText=math.value;
+  cTotal.innerText=(+eng.value||0)+(+urdu.value||0)+(+math.value||0)+' / 300';
+}
+async function sendWhatsApp(){
+  makeCard();
+  const canvas=await html2canvas(document.getElementById('card'),{scale:2});
+  canvas.toBlob(async blob=>{
+    const file=new File([blob],'Result-'+name.value+'.jpg',{type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],text:'Assalam-o-Alaikum, '+name.value+' ka Result Card - The Learning Zone'});
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Result.jpg';a.click();
+      let num=mobile.value.replace(/^0/,'92');
+      window.open('https://wa.me/'+num+'?text='+encodeURIComponent('Assalam-o-Alaikum, '+name.value+' ka Result Card bhej raha hoon.'),'_blank');
+    }
+  },'image/jpeg',0.95);
+}
+</script>
+</body>
+</html>
